@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
-	Base.show(io::IO, bib::BibLibrary) -> Nothing
+	show(io::IO, bib::BibLibrary) -> Nothing
 
 Pretty-print a `BibLibrary` to an `IO` stream.
 
@@ -17,7 +17,7 @@ Pretty-print a `BibLibrary` to an `IO` stream.
 show(stdout, library)
 ```
 """
-function Base.show(io::IO, bib::BibLibrary)
+function show(io::IO, bib::BibLibrary)
     n = length(bib.entries)
     s = @sprintf("BibLibrary containing %i entries.\n", n)
     print(io, s)
@@ -26,7 +26,7 @@ end
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
-	Base.show(io::IO, person::PersonName) -> Nothing
+	show(io::IO, person::PersonName) -> Nothing
 
 Format and print a `PersonName` to an `IO` stream.
 
@@ -42,7 +42,7 @@ Format and print a `PersonName` to an `IO` stream.
 show(stdout, author)
 ```
 """
-function Base.show(io::IO, person::PersonName)
+function show(io::IO, person::PersonName)
 	s = ""
 	s *= @sprintf("%s", person.firstName)
 	if ! isempty(person.middleName)
@@ -59,7 +59,7 @@ end
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
-	Base.show(io::IO, entry::BibEntry{Article}) -> Nothing
+	show(io::IO, entry::BibEntry{Article}) -> Nothing
 
 Pretty-print a `BibEntry{Article}` to an `IO` stream.
 
@@ -75,7 +75,7 @@ Pretty-print a `BibEntry{Article}` to an `IO` stream.
 show(stdout, article_entry)
 ```
 """
-function Base.show(io::IO, entry::BibEntry{Article})
+function show(io::IO, entry::BibEntry{Article})
 	s = @sprintf("bibkey: %s [%s]\n", entry.key, getType(entry))
 
 	s *= @sprintf("  title: %s\n", getTitle(entry))
@@ -110,7 +110,7 @@ end
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
-	Base.show(io::IO, entry::BibEntry{Book}) -> Nothing
+	show(io::IO, entry::BibEntry{Book}) -> Nothing
 
 Pretty-print a `BibEntry{Book}` to an `IO` stream.
 
@@ -126,7 +126,7 @@ Pretty-print a `BibEntry{Book}` to an `IO` stream.
 show(stdout, book_entry)
 ```
 """
-function Base.show(io::IO, entry::BibEntry{Book}) 
+function show(io::IO, entry::BibEntry{Book}) 
     s = @sprintf("bibkey: %s [%s]\n", entry.key, getType(entry))
 
 	s *= @sprintf("  title: %s\n", getTitle(entry))
@@ -178,7 +178,7 @@ end
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
-	Base.show(io::IO, entry::BibEntry{T}) where {T<:BibType} -> Nothing
+	show(io::IO, entry::BibEntry{T}) where {T<:BibType} -> Nothing
 
 Pretty-print a generic `BibEntry{T}` to an `IO` stream.
 
@@ -194,7 +194,7 @@ Pretty-print a generic `BibEntry{T}` to an `IO` stream.
 show(stdout, some_entry)
 ```
 """
-function Base.show(io::IO, entry::BibEntry{T}) where {T <: BibType}
+function show(io::IO, entry::BibEntry{T}) where {T <: BibType}
     s = @sprintf("bibkey: %s [%s]\n", entry.key, getType(entry))
 
 	s *= @sprintf("  title: %s\n", getTitle(entry))

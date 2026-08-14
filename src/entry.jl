@@ -19,7 +19,7 @@ end
 
 This function returns the type of the BibTeX entry.
 """
-Base.eltype(::Type{BibEntry{T}}) where {T} = T
+eltype(::Type{BibEntry{T}}) where {T} = T
 
 # ----------------------------------------------------------------------------------------------- #
 #

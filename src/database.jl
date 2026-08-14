@@ -37,13 +37,8 @@ Return the number of entries in the database.
 
 # Output
 - `Int` : number of entries stored
-
-# Example
-```jl
-length(library)
-```
 """
-Base.length(db::BibLibrary) = length(db.entries.keys())
+length(db::BibLibrary) = length(db.entries.keys())
 
 
 # ----------------------------------------------------------------------------------------------- #
@@ -65,7 +60,7 @@ Return the stored entry for a given key.
 entry = library["smith2020"]
 ```
 """
-Base.getindex(db::BibLibrary, key::AbstractString) = db.entries[key]
+getindex(db::BibLibrary, key::AbstractString) = db.entries[key]
 
 
 # ----------------------------------------------------------------------------------------------- #
@@ -86,7 +81,7 @@ Return all keys present in the `BibLibrary` as a vector of `String`.
 collect(keys(library))
 ```
 """
-Base.keys(db::BibLibrary) = String[stringPy2Jl(key) for key ∈ db.entries.keys()]
+keys(db::BibLibrary) = String[stringPy2Jl(key) for key ∈ db.entries.keys()]
 
 
 # ----------------------------------------------------------------------------------------------- #
@@ -108,7 +103,7 @@ Remove and return the entry associated with `key`.
 removed = pop!(library, "smith2020")
 ```
 """
-Base.pop!(db::BibLibrary, key::AbstractString) = db.entries.pop(key)
+pop!(db::BibLibrary, key::AbstractString) = db.entries.pop(key)
 
 
 # ----------------------------------------------------------------------------------------------- #
@@ -133,7 +128,7 @@ Insert (or replace) a `BibEntry` into the library using its `key`.
 insert!(library, my_entry)
 ```
 """
-Base.insert!(db::BibLibrary, entry::BibEntry) = begin
+insert!(db::BibLibrary, entry::BibEntry) = begin
 	db.entries[entry.key] = entry
 	return nothing
 end
@@ -160,7 +155,7 @@ Check whether the given `key` exists in the library.
 haskey(library, "smith2020")
 ```
 """
-Base.haskey(db::BibLibrary, key::AbstractString) = key ∈ keys(db)
+haskey(db::BibLibrary, key::AbstractString) = key ∈ keys(db)
 
 # ----------------------------------------------------------------------------------------------- #
 #
@@ -180,7 +175,7 @@ Return a vector with all stored entries in the library.
 vals = collect(values(library))
 ```
 """
-Base.values(db::BibLibrary) = [db[key] for key ∈ keys(db)]
+values(db::BibLibrary) = [db[key] for key ∈ keys(db)]
 
 
 # ----------------------------------------------------------------------------------------------- #
@@ -204,7 +199,7 @@ for e in library
 end
 ```
 """
-function Base.iterate(db::BibLibrary; state = 1)
+function iterate(db::BibLibrary; state = 1)
 	keysIter = collect(keys(db))
 	if state > length(keysIter)
 		return nothing
@@ -234,7 +229,7 @@ Provide property access helpers for `BibLibrary`.
 bib.entries  # access underlying storage
 ```
 """
-function Base.getproperty(bib::BibLibrary, v::Symbol)
+function getproperty(bib::BibLibrary, v::Symbol)
 	if v == :entries
 		return bib.db.entries
 	else

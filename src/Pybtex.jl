@@ -44,6 +44,21 @@ using Printf
 using PythonCall
 
 
+import Base:
+	eltype,
+	length,
+	keys,
+	values,
+	haskey,
+	getindex,
+	pop!,
+	insert!,
+	iterate,
+	getproperty,
+	show
+
+
+
 pybtex = pyimport("pybtex")
 
 include("common.jl")
