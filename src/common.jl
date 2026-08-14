@@ -20,6 +20,8 @@ end
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
+	stringPy2Jl(s)
+
 This unexported function converts a python string to a julia string.
 """
 stringPy2Jl(s) = pyconvert(String, s)
