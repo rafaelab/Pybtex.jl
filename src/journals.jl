@@ -44,7 +44,7 @@ const journalsAbbreviations = Dict{String, String}(
 	"solphys" => "Solar Phys.",
 	"sovast" => "Sov. Astron.",
 	"ssr" => "Space Sci. Rev.",
-	)
+)
 
 const journalFullNames = Dict{String, String}(
 	"aap" => "Astronomy and Astrophysics",
@@ -90,7 +90,7 @@ const journalFullNames = Dict{String, String}(
 	"solphys" => "Solar Physics",
 	"sovast" => "Soviet Astronomy",
 	"ssr" => "Space Science Reviews",
-	)
+)
 
 # ----------------------------------------------------------------------------------------------- #
 #
