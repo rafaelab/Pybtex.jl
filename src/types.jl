@@ -174,7 +174,7 @@ const typeDict = Dict(
 	"techreport" => TechReport,
 	"thesis" => Thesis,
 	"unpublished" => Unpublished
-	)
+)
 
 
 # ----------------------------------------------------------------------------------------------- #
