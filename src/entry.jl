@@ -30,6 +30,7 @@ This function checks if a field is present in a BibTeX entry.
 """
 @inline hasField(entry::BibEntry, field::String) = haskey(pyconvert(Dict, entry.info.fields), lowercase(field))
 
+
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """

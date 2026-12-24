@@ -103,6 +103,12 @@ end
 #
 @testset "Helpers" begin
     @test removeCurlyBracesLimiters("{value}") == "value"
+    @test removeCurlyBracesLimiters("{GW150914} event") == "GW150914 event"
+    @test removeCurlyBracesLimiters("Mart{\\'{\\i}}n") == "Mart{\\'{\\i}}n"
+    @test removeCurlyBracesLimiters("Mart\\'{\\i}n") == "Mart\\'{\\i}n"
+    @test removeCurlyBracesLimiters("Jos{\\'{e}}") == "Jos{\\'{e}}"
+    @test removeCurlyBracesLimiters("{\\'{\\i}}") == "{\\'{\\i}}"
+    @test removeCurlyBracesLimiters("{\\'a}bc") == "{\\'a}bc"
 end
 
 
